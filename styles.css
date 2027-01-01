@@ -25,7 +25,7 @@ html, body {
   display: none;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center; /* safe: tall slides start at the top instead of being cut off */
   padding: 2rem;
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -240,6 +240,8 @@ p, li {
 .menu-buttons .btn:first-child {
   flex-basis: 100%;
 }
+/* Longer translated labels: size each button to its text instead of splitting the row evenly */
+html:not([lang="en"]) .menu-buttons .btn:not(:first-child) { flex-basis: auto; }
 
 /* ===== FLOWER DECORATIONS ===== */
 .flowers-row {
@@ -534,6 +536,66 @@ p, li {
   from { transform: scale(0.8); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+/* ===== LANGUAGE AND GRADE LEVEL POP-UPS ===== */
+.grade-modal {
+  display: none;
+  position: fixed; inset: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  background: linear-gradient(rgba(87,39,0,0.35), rgba(87,39,0,0.35)), url('images/meadow_background.jpg') center/cover no-repeat;
+  z-index: 400;
+}
+.grade-modal.show { display: flex; }
+.grade-content {
+  margin: auto; /* centers, and still scrolls on very short screens */
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem 2.5rem 2.5rem;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(87,39,0,0.15);
+  animation: popIn 0.3s ease;
+}
+.grade-content h2 { color: #572700; margin-bottom: 1.5rem; outline: none; }
+.grade-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.grade-options .btn {
+  padding: 1.25rem 0.5rem;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+.language-options .btn { padding: 0.9rem 0.5rem; }
+.language-options [lang="ne"] { font-family: 'Noto Sans Devanagari', Arial, sans-serif; }
+.language-options .btn:last-child { grid-column: 1 / -1; }
+.language-options .btn-dark { background: #572700; color: #fff; }
+.language-english { display: block; margin-top: 0.15rem; font-size: 0.95rem; font-weight: 400; }
+.grade-options .btn:focus-visible { outline: 4px solid #F8971D; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .grade-content { padding: 1.5rem; }
+  .grade-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .grade-options .btn { font-size: clamp(1.05rem, 5.6vw, 1.4rem); padding-left: 0.25rem; padding-right: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grade-content { animation: none; }
+}
+
+/* ===== PREK-K TEXT =====
+   Larger type for the short PreK-K wording; !important beats inline font sizes. */
+.prek-text {
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem) !important;
+  line-height: 1.45;
+}
+
+/* ===== NEPALI =====
+   The brand fonts have no Devanagari letters; the marks above and below also need taller lines. */
+html[lang="ne"] * { font-family: 'Noto Sans Devanagari', Arial, sans-serif !important; letter-spacing: normal !important; }
+html[lang="ne"] :is(h1, h2, h3) { line-height: 1.4; }
 
 /* ===== ERROR MODAL ===== */
 .error-modal {
@@ -1029,6 +1091,7 @@ p, li {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
   .screen { padding: 1rem; }
+  .screen:has(> .arrow-btn) { padding-bottom: 6rem; } /* room to scroll text clear of the arrow */
   .card { padding: 1.5rem; }
   .arrow-btn, .back-btn { width: 50px; height: 50px; }
   .arrow-btn svg, .back-btn svg { width: 22px; height: 22px; }
@@ -1043,8 +1106,8 @@ p, li {
   .diff-hub { flex-direction: column; align-items: center; }
   /* Keep the 4 stages in one compact row so the slide fits without scrolling */
   .lifecycle-stages { flex-wrap: nowrap; gap: 0.25rem; }
-  .lifecycle-stage { min-width: 0; padding: 0.5rem 0.4rem; }
-  .lifecycle-stage strong { font-size: 0.75rem; }
+  .lifecycle-stage { flex: 1 1 auto; min-width: 0; padding: 0.5rem 0.2rem; }
+  .lifecycle-stage strong { font-size: 0.68rem; }
   .lifecycle-img { width: 44px; height: 44px; }
   .lifecycle-arrow { font-size: 0.8rem; }
   .meadow-5 .meadow-area .area-label { font-size: clamp(0.55rem, 1.2vw, 0.85rem); }
