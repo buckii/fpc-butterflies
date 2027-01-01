@@ -8,11 +8,12 @@ Open `index.html` directly in a browser — no build step, server, or dependenci
 
 ## Architecture
 
-This is a **single-page educational slideshow** with three files:
+This is a **single-page educational slideshow**:
 
 - `index.html` — All 38 slide divs, each with `id="slide-N"`
 - `styles.css` — All styling (brand colors, screen layout, component styles)
 - `app.js` — All interactivity (navigation, host plants matching, camouflage game, butterfly hub)
+- `translations.js` — Translated text for the language pop-up (loaded before `app.js`)
 - `images/` — Every image from the original PowerPoint, prefixed by its original slide number (`shared_` for UI pieces). `BLOOMS_BUTTERFLIES_IMAGE_GUIDE.md` maps each file to its slide and says what it shows. Keep every file under 10 MB and 2000 px; transparent images stay PNG.
 
 ### Slide Navigation
@@ -23,6 +24,25 @@ This is a **single-page educational slideshow** with three files:
 goToSlide(12)  // triggers renderPlant() on entry
 goToSlide(29)  // triggers updateHubVisited() on entry
 ```
+
+### Language Pop-up
+
+`#language-modal` is the first thing shown each time the site opens (Nepali, Spanish, French, Somali, English). `selectLanguage(code)` stores `ne`, `es`, `fr`, `so` or `en` in `selectedLanguage` and opens the grade pop-up.
+
+`translations.js` holds one block per language, keyed by the exact English text. Spanish, French, Nepali and Somali each have every string; a missing entry falls back to English. Choosing a language runs `translateElement(document.body)`; text set from JavaScript goes through `t('English text')`. Anything without an entry stays in English, so **when you add or edit visible text in any grade version, add or update its entry in all four languages in `translations.js` too**. Spanish and French avoid gendered words for the student. Somali keeps the English species names, and Nepali spells them out in Devanagari, because neither has settled names for most of these butterflies. Slides not currently reachable (see below) are not translated.
+
+### Grade Level Pop-up
+
+`#grade-modal` covers the main menu after a language is chosen (PreK–K, 1–3, 4–6, 7–8). `selectGrade(grade)` stores the choice in `selectedGrade`, closes the pop-up and makes slide 1 usable (it starts `inert`). Student text has one version per grade. `applyGradeText(grade)` swaps it in, using the `GRADE_TEXT` map in `app.js`:
+
+| Grade (ages) | Attribute in `index.html` | Key in `plants[]` | Style |
+|---|---|---|---|
+| PreK–K (3–6) | `data-prek` | `descPreK` | Very short, familiar words, "tap"; larger type |
+| 1–3 (6–9) | `data-grade13` | `desc13` | Short sentences, new words explained |
+| 4–6 | none (the default text) | `desc` | Original wording |
+| 7–8 (12–14) | `data-grade78` | `desc78` | Scientific vocabulary, cause and effect |
+
+When adding or editing student-facing text, update every version. Teacher slides (3–6) and slides not currently reachable (9, 13–15, 20–38, 44) have only the default text.
 
 ### Slide Map (current implementation, 38 slides)
 

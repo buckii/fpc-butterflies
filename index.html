@@ -6,13 +6,40 @@
   <title>Blooms &amp; Butterflies — Franklin Park Conservatory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Droid+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Droid+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<!-- ===== LANGUAGE POP-UP (first thing shown each time the site opens) ===== -->
+<div id="language-modal" class="grade-modal show" role="dialog" aria-modal="true" aria-labelledby="language-title">
+  <div class="grade-content">
+    <h2 id="language-title" tabindex="-1">What language do you speak?</h2>
+    <div class="grade-options language-options">
+      <button class="btn btn-green" onclick="selectLanguage('ne')"><span lang="ne">नेपाली</span><span class="language-english">Nepali</span></button>
+      <button class="btn btn-teal" onclick="selectLanguage('es')"><span lang="es">Español</span><span class="language-english">Spanish</span></button>
+      <button class="btn btn-brown" onclick="selectLanguage('fr')"><span lang="fr">Français</span><span class="language-english">French</span></button>
+      <button class="btn btn-red" onclick="selectLanguage('so')"><span lang="so">Soomaali</span><span class="language-english">Somali</span></button>
+      <button class="btn btn-dark" onclick="selectLanguage('en')"><span lang="en">English</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GRADE LEVEL POP-UP (shown after a language is chosen, before the main menu) ===== -->
+<div id="grade-modal" class="grade-modal" role="dialog" aria-modal="true" aria-labelledby="grade-title">
+  <div class="grade-content">
+    <h2 id="grade-title" tabindex="-1">What grade are you in?</h2>
+    <div class="grade-options">
+      <button class="btn btn-green" onclick="selectGrade('prek-k')">PreK &ndash; K</button>
+      <button class="btn btn-teal" onclick="selectGrade('1-3')">1 &ndash; 3</button>
+      <button class="btn btn-brown" onclick="selectGrade('4-6')">4 &ndash; 6</button>
+      <button class="btn btn-red" onclick="selectGrade('7-8')">7 &ndash; 8</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== SLIDE 1: MAIN MENU ===== -->
-<div id="slide-1" class="screen active" style="background-image: url('images/meadow_background.jpg'); background-size: cover; background-position: center;">
+<div id="slide-1" inert class="screen active" style="background-image: url('images/meadow_background.jpg'); background-size: cover; background-position: center;">
   <div style="background: #fff; border-radius: 20px; padding: 2rem 2.5rem; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 4px 16px rgba(87,39,0,0.15);">
     <img class="title-logo" src="images/fpc_logo.png" alt="Franklin Park Conservatory and Botanical Gardens">
     <h1>Blooms &amp; Butterflies</h1>
@@ -33,14 +60,14 @@
   <div class="card">
     <h2>How to Play</h2>
     <div style="text-align:left; margin: 1.5rem 0;">
-      <p style="margin-bottom:1rem;">Welcome to Blooms &amp; Butterflies! Here's how to explore:</p>
+      <p style="margin-bottom:1rem;" data-prek="Hi! Here is how to play:" data-grade13="Welcome to Blooms &amp; Butterflies! Here is how to play:" data-grade78="Welcome to Blooms &amp; Butterflies. Here's how to navigate the activities:">Welcome to Blooms &amp; Butterflies! Here's how to explore:</p>
       <ul style="padding-left: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-        <li><strong>Click or tap</strong> to interact with everything on screen.</li>
-        <li>When you see an <strong>orange arrow</strong> in the bottom-right corner, click it to go to the next screen.</li>
-        <li>When you see an <strong>orange rectangle</strong>, click it to return to the meadow hub.</li>
-        <li>In the meadow, <strong>click on butterfly areas</strong> to learn about different species.</li>
-        <li>Click the <strong>butterfly net</strong> when you're done exploring.</li>
-        <li>If you click the wrong thing, don't worry — you'll get a helpful message!</li>
+        <li data-prek="<strong>Tap</strong> things to see what they do." data-grade13="<strong>Click or tap</strong> things on the screen to see what they do." data-grade78="<strong>Click or tap</strong> items on screen to interact with them."><strong>Click or tap</strong> to interact with everything on screen.</li>
+        <li data-prek="Tap the <strong>orange arrow</strong> to keep going." data-grade13="Click the <strong>orange arrow</strong> in the corner to go to the next screen." data-grade78="The <strong>orange arrow</strong> in the bottom-right corner advances to the next screen.">When you see an <strong>orange arrow</strong> in the bottom-right corner, click it to go to the next screen.</li>
+        <li data-prek="Tap the <strong>orange button</strong> to go back to the meadow." data-grade13="Click the <strong>orange rectangle</strong> to go back to the meadow." data-grade78="The <strong>orange rectangle</strong> returns you to the meadow, where every activity begins.">When you see an <strong>orange rectangle</strong>, click it to return to the meadow hub.</li>
+        <li data-prek="Tap a <strong>butterfly</strong> to play and learn." data-grade13="In the meadow, <strong>click a butterfly</strong> to start an activity." data-grade78="In the meadow, <strong>select a butterfly</strong> to open an activity. You can complete them in any order.">In the meadow, <strong>click on butterfly areas</strong> to learn about different species.</li>
+        <li data-prek="Tap the <strong>net</strong> when you are all done." data-grade13="Click the <strong>butterfly net</strong> when you are finished." data-grade78="Select the <strong>butterfly net</strong> when you've finished exploring.">Click the <strong>butterfly net</strong> when you're done exploring.</li>
+        <li data-prek="Oops? That's okay! Just try again." data-grade13="If you make a mistake, don't worry. You can try again!" data-grade78="If you choose incorrectly, you'll get feedback and another attempt.">If you click the wrong thing, don't worry — you'll get a helpful message!</li>
       </ul>
     </div>
     <span class="menu-link" onclick="goToSlide(1)">Click here to return to the main menu!</span>
@@ -154,7 +181,7 @@
     </div>
     <div class="speech-bubble">
       <h2 style="margin-bottom:0.75rem;">Meet Larry the Lepidopterist!</h2>
-      <p>Hello there, young explorer! I'm Larry, and I study butterflies. Today, we're going on an adventure through a beautiful meadow filled with amazing butterflies and the plants they love.</p>
+      <p data-prek="Hi! I'm Larry. I love butterflies! Let's go to the meadow and find some." data-grade13="Hello, explorer! I'm Larry, and I study butterflies. Today we will visit a meadow. We'll meet amazing butterflies and the plants they need." data-grade78="Hello! I'm Larry. As a lepidopterist, I'm a scientist who studies butterflies and moths. Today we'll investigate a meadow ecosystem and look at how butterflies depend on plants, avoid predators, and change as they develop.">Hello there, young explorer! I'm Larry, and I study butterflies. Today, we're going on an adventure through a beautiful meadow filled with amazing butterflies and the plants they love.</p>
     </div>
     <div class="larry-start">
       <p class="larry-ready">Are you ready?</p>
@@ -182,7 +209,7 @@
 <!-- ===== SLIDE 10: MEADOW HUB ===== -->
 <div id="slide-10" class="screen" style="background-image: url('images/meadow_background.jpg'); background-size: cover; background-position: center;">
   <h2 style="color:#fff; text-shadow: 1px 2px 4px rgba(87,39,0,0.4); margin-bottom:1rem;">The Meadow</h2>
-  <p style="color:#fff; text-shadow: 1px 1px 3px rgba(87,39,0,0.3); margin-bottom:0.75rem; font-weight:500;">Click any butterfly to begin exploring. Click the net when you're finished!</p>
+  <p style="color:#fff; text-shadow: 1px 1px 3px rgba(87,39,0,0.3); margin-bottom:0.75rem; font-weight:500;" data-prek="Tap a butterfly to play! Tap the net when you are all done." data-grade13="Click a butterfly to start exploring. Click the net when you are finished!" data-grade78="Select a butterfly to begin an investigation. Select the net when you've finished.">Click any butterfly to begin exploring. Click the net when you're finished!</p>
   <!-- Progress bar: fills one step each time a meadow activity is finished (see updateMeadowProgress in app.js) -->
   <div class="meadow-progress" id="meadow-progress" role="progressbar" aria-label="Meadow activities completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
     <div class="meadow-progress-bar">
@@ -222,9 +249,9 @@
 <div id="slide-11" class="screen" style="background-image: url('images/meadow_background.jpg'); background-size: cover; background-position: center;">
   <div class="card">
     <h2>Host Plants</h2>
-    <p style="margin: 1rem 0;">Did you know that each butterfly species has a <strong>special plant</strong> where it lays its eggs? These are called <strong>host plants</strong>.</p>
-    <p>The caterpillars eat the leaves of their host plant as they grow. Without the right plant, the butterflies can't survive!</p>
-    <p style="margin-top: 1rem; font-weight: 600; color: #DA6126;">Click the arrow to explore which plants match with which butterflies.</p>
+    <p style="margin: 1rem 0;" data-prek="Mommy butterflies lay their eggs on a <strong>special plant</strong>. It is called a <strong>host plant</strong>." data-grade13="Butterflies are picky about where they lay their eggs! Each kind looks for a special plant, called a <strong>host plant</strong>." data-grade78="Most butterfly species lay their eggs only on particular plants, called <strong>host plants</strong>. Females can identify the right plant by “tasting” its leaves with chemical sensors on their feet.">Did you know that each butterfly species has a <strong>special plant</strong> where it lays its eggs? These are called <strong>host plants</strong>.</p>
+    <p data-prek="Baby caterpillars hatch and eat the leaves. Munch, munch, munch!" data-grade13="When the eggs hatch, the caterpillars eat the plant's leaves and grow. Without the right plant, they can't live." data-grade78="Many plants produce chemicals that keep insects from eating them, and some caterpillars have evolved ways to tolerate those defenses. This <strong>specialization</strong> has a cost: if the host plant disappears from a habitat, the butterflies that depend on it can disappear too.">The caterpillars eat the leaves of their host plant as they grow. Without the right plant, the butterflies can't survive!</p>
+    <p style="margin-top: 1rem; font-weight: 600; color: #DA6126;" data-prek="Tap the arrow to see the plants!" data-grade13="Click the arrow to see which butterfly goes with each plant." data-grade78="Click the arrow to investigate eight plant and butterfly relationships.">Click the arrow to explore which plants match with which butterflies.</p>
   </div>
   <button class="arrow-btn" onclick="startHostPlants()" title="Next">
     <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
@@ -236,7 +263,7 @@
   <div class="plant-card" id="plant-card">
     <div class="progress-dots" id="plant-progress"></div>
     <h3 id="plant-title" style="color:#572700; font-size:1.3rem;"></h3>
-    <p style="margin-bottom:0.5rem; color:#935D3C;">Click the plant to reveal which butterfly species depends on it!</p>
+    <p style="margin-bottom:0.5rem; color:#935D3C;" data-prek="Tap the plant. Which butterfly will you see?" data-grade13="Click the plant to see which butterfly needs it!" data-grade78="Predict which butterfly depends on this plant, then click the plant to check.">Click the plant to reveal which butterfly species depends on it!</p>
     <div class="plant-image-area" id="plant-image" onclick="revealButterfly()">
     </div>
     <div class="plant-reveal" id="plant-reveal">
@@ -316,8 +343,8 @@
     <h2>Camouflage</h2>
     <!-- Image height is capped to the screen height so the whole slide fits without scrolling -->
     <img src="images/slide18_35_49_tigerwing_butterfly_on_leaf.png" alt="Butterfly camouflage example" style="display: block; max-width: 100%; max-height: 36vh; width: auto; height: auto; border-radius: 12px; margin: 0.75rem auto;">
-    <p style="margin: 0.75rem 0;">Some butterflies are masters of disguise! They use <strong>camouflage</strong> to blend in with their surroundings and hide from predators.</p>
-    <p>Can you spot a hidden butterfly in the next scene? Look closely — it won't be easy!</p>
+    <p style="margin: 0.75rem 0;" data-prek="Some butterflies play hide and seek! They look just like the leaves around them. That is called <strong>camouflage</strong>." data-grade13="Some butterflies are great at hiding! Their colors and shapes match the things around them. This is called <strong>camouflage</strong>. It helps them hide from animals that want to eat them." data-grade78="Many butterflies avoid predators through <strong>camouflage</strong>: colors, patterns, and shapes that match their surroundings. Over many generations, <strong>natural selection</strong> favors the best-hidden individuals, because they are more likely to survive and reproduce.">Some butterflies are masters of disguise! They use <strong>camouflage</strong> to blend in with their surroundings and hide from predators.</p>
+    <p data-prek="Can you find the hiding butterfly?" data-grade13="A butterfly is hiding in the next picture. Can you find it?" data-grade78="Test your own eyes as a predator: can you locate the butterfly in the next scene?">Can you spot a hidden butterfly in the next scene? Look closely — it won't be easy!</p>
   </div>
   <div class="click-hint">Click anywhere to continue</div>
 </div>
@@ -325,7 +352,7 @@
 <!-- ===== SLIDE 17: FIND THE BUTTERFLY ===== -->
 <div id="slide-17" class="screen" style="background-image: url('images/autumn_leaves.jpg'); background-size: cover; background-position: center;">
   <h2 style="color:#fff; text-shadow: 1px 2px 4px rgba(87,39,0,0.5); margin-bottom:1rem;">Find the Camouflaged Butterfly!</h2>
-  <p style="color:#DBD095; margin-bottom:1rem;">Look carefully at the scene below. Click where you think the butterfly is hiding.</p>
+  <p style="color:#DBD095; margin-bottom:1rem;" data-prek="A butterfly is hiding! Tap it when you see it." data-grade13="Look closely at the picture. Click the spot where you think the butterfly is hiding." data-grade78="Scan the scene for an outline that doesn't quite fit, then click where you think the butterfly is.">Look carefully at the scene below. Click where you think the butterfly is hiding.</p>
   <div class="camo-scene" id="camo-scene" onclick="camoWrongClick(event)">
     <div class="leaf-bg" style="background: linear-gradient(145deg, #77833C, #572700, #935D3C, #77833C, #572700);"></div>
     <span class="camo-leaf" style="top:10%;left:8%;">&#x1F342;</span>
@@ -364,15 +391,15 @@
       <div style="flex:1; min-width:200px; background:#DBD095; border-radius:16px; padding:1.2rem;">
         <h3 style="color:#572700;">Wings Closed</h3>
         <img src="images/slide20_dead_leaf_butterfly_brown.jpg" alt="Dead Leaf Butterfly wings closed" style="max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0;">
-        <p>When the wings are closed, they look exactly like a dead, brown leaf — complete with veins and even spots that mimic decay!</p>
+        <p data-prek="Shhh! Now it looks like an old, brown leaf." data-grade13="With its wings closed, it looks just like a dead, brown leaf. It even has lines and spots like a real leaf!" data-grade78="The undersides of the wings mimic a dead leaf in remarkable detail, including a false midrib, veins, and blotches that resemble decay.">When the wings are closed, they look exactly like a dead, brown leaf — complete with veins and even spots that mimic decay!</p>
       </div>
       <div style="flex:1; min-width:200px; background:#A1D2DD; border-radius:16px; padding:1.2rem;">
         <h3 style="color:#006682;">Wings Open</h3>
         <img src="images/slide20_dead_leaf_butterfly_isolated.png" alt="Dead Leaf Butterfly wings open" style="max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0;">
-        <p>When the wings open, they reveal beautiful bright orange and blue colors that surprise predators!</p>
+        <p data-prek="Inside, its wings are bright orange and blue. Surprise!" data-grade13="The insides of its wings are bright orange and blue. The sudden color can surprise a hungry bird!" data-grade78="The upper surfaces are bright orange and blue. A sudden flash of color may startle a predator, and when the wings close again, the butterfly seems to vanish.">When the wings open, they reveal beautiful bright orange and blue colors that surprise predators!</p>
       </div>
     </div>
-    <p style="color:#935D3C;">This amazing adaptation helps the butterfly hide in plain sight among fallen leaves on the forest floor.</p>
+    <p style="color:#935D3C;" data-prek="It hides in the leaves to stay safe." data-grade13="Looking like a leaf helps this butterfly hide on the forest floor." data-grade78="This is an <strong>adaptation</strong>: an inherited trait that improves an organism's chances of surviving and reproducing in its environment.">This amazing adaptation helps the butterfly hide in plain sight among fallen leaves on the forest floor.</p>
   </div>
   <button class="arrow-btn" onclick="goToSlide(19)" title="Next">
     <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
@@ -383,8 +410,8 @@
 <div id="slide-19" class="screen bg-forest">
   <div class="card">
     <h2>Great Job, Explorer!</h2>
-    <p style="margin: 1rem 0;">You've learned about how butterflies use camouflage to survive. The Dead Leaf Butterfly is just one example of nature's incredible disguises.</p>
-    <p>Head back to the meadow to continue exploring!</p>
+    <p style="margin: 1rem 0;" data-prek="You found the hiding butterfly! Looking like a leaf helps it stay safe." data-grade13="You learned how camouflage helps butterflies stay alive. The Dead Leaf Butterfly is one of many animals that hide this way!" data-grade78="You've seen how camouflage improves a butterfly's chances of survival. The Dead Leaf Butterfly is one result of natural selection acting on small, inherited differences over many generations.">You've learned about how butterflies use camouflage to survive. The Dead Leaf Butterfly is just one example of nature's incredible disguises.</p>
+    <p data-prek="Let's go back to the meadow and play some more!" data-grade13="Go back to the meadow to keep exploring!" data-grade78="Return to the meadow to continue your investigation.">Head back to the meadow to continue exploring!</p>
   </div>
   <button class="meadow-return-btn" onclick="goToSlide(10)">Return to the Meadow</button>
 </div>
@@ -809,14 +836,14 @@
 <div id="slide-39" class="screen" style="background: url('images/meadow_background.jpg') center/cover no-repeat;">
   <div class="card card-wide">
     <h2 style="color:#572700;">Butterflies vs Moths</h2>
-    <p style="margin: 1rem 0; font-size: 1.1rem;">Butterflies and moths are both members of the order <strong>Lepidoptera</strong>, which means "scale wing." But how can you tell them apart?</p>
+    <p style="margin: 1rem 0; font-size: 1.1rem;" data-prek="Butterflies and moths look a lot alike. But they are not the same!" data-grade13="Butterflies and moths belong to the same insect group. Both have tiny scales on their wings. So how can you tell them apart?" data-grade78="Butterflies and moths both belong to the order <strong>Lepidoptera</strong>, from the Greek words for “scale” and “wing.” Scientists compare physical traits to tell them apart, although some species break the usual rules.">Butterflies and moths are both members of the order <strong>Lepidoptera</strong>, which means "scale wing." But how can you tell them apart?</p>
     <div class="compare-intro">
       <div class="compare-intro-side">
         <div class="compare-circle" style="border-color:#F8971D;">
           <img src="images/slide31_eastern_tiger_swallowtail_specimen.png" alt="Butterfly" style="max-width:100%; height:auto; border-radius:50%;">
         </div>
         <h3 style="color:#F8971D;">Butterfly</h3>
-        <p>Bright colors, slim body, active during the day</p>
+        <p data-prek="Bright colors. Thin body. Awake in the day." data-grade13="Bright colors, thin body, awake in the day" data-grade78="Often brightly colored, slender body, mostly active by day (diurnal)">Bright colors, slim body, active during the day</p>
       </div>
       <div style="font-size:2rem; color:#572700; align-self:center; font-weight:bold;">VS</div>
       <div class="compare-intro-side">
@@ -824,10 +851,10 @@
           <div style="font-size:4rem;">&#x1FA76;</div>
         </div>
         <h3 style="color:#935D3C;">Moth</h3>
-        <p>Neutral colors, furry body, active at night</p>
+        <p data-prek="Brown and gray. Fuzzy body. Awake at night." data-grade13="Brown or gray, fuzzy body, awake at night" data-grade78="Often muted colors, stout furry body, mostly active at night (nocturnal)">Neutral colors, furry body, active at night</p>
       </div>
     </div>
-    <p style="margin-top:1.5rem; font-weight:600; color:#DA6126;">Let's spot the differences!</p>
+    <p style="margin-top:1.5rem; font-weight:600; color:#DA6126;" data-prek="Let's see how they are different!" data-grade13="Let's find the differences!" data-grade78="Let's compare three key traits.">Let's spot the differences!</p>
   </div>
   <button class="arrow-btn" onclick="goToSlide(40)" title="Next">
     <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
@@ -837,7 +864,7 @@
 <!-- ===== SLIDE 40: SPOT THE DIFFERENCES - INTERACTIVE HUB ===== -->
 <div id="slide-40" class="screen" style="background: url('images/meadow_background.jpg') center/cover no-repeat;">
   <h2 style="color:#fff; text-shadow: 1px 2px 4px rgba(87,39,0,0.5); margin-bottom:0.5rem;">Spot the Differences</h2>
-  <p style="color:#fff; text-shadow: 1px 1px 3px rgba(87,39,0,0.5); margin-bottom:1rem; font-weight:500;">Click on each body part to learn how butterflies and moths differ!</p>
+  <p style="color:#fff; text-shadow: 1px 1px 3px rgba(87,39,0,0.5); margin-bottom:1rem; font-weight:500;" data-prek="Tap each picture to see what is different!" data-grade13="Click each body part to see how butterflies and moths are different!" data-grade78="Select each trait to compare butterfly and moth anatomy.">Click on each body part to learn how butterflies and moths differ!</p>
   <div class="diff-hub">
     <div class="diff-hub-item" id="diff-btn-antennae" onclick="visitDifference(41)">
       <span class="diff-icon">&#x1F4E1;</span>
@@ -865,14 +892,14 @@
           <img src="images/slide31_eastern_tiger_swallowtail_specimen.png" alt="Butterfly with clubbed antennae" style="max-width:100%; height:auto; border-radius:12px;">
         </div>
         <h3 style="color:#F8971D;">Butterfly</h3>
-        <p>Butterflies have <strong>slender antennae</strong> with <strong>clubbed ends</strong> — like little knobs at the tips.</p>
+        <p data-prek="Antennae are on a bug's head. A butterfly's are <strong>thin</strong>, with a <strong>little ball</strong> on the end." data-grade13="Antennae are the feelers on an insect's head. A butterfly's are <strong>thin</strong> with a <strong>small knob</strong> at each tip." data-grade78="Butterfly antennae are <strong>slender</strong> and end in a thickened tip called a <strong>club</strong>. They carry sensors for smell and help with balance and navigation.">Butterflies have <strong>slender antennae</strong> with <strong>clubbed ends</strong> — like little knobs at the tips.</p>
       </div>
       <div class="compare-detail-side">
         <div class="compare-detail-img" style="background:#C0B88D;">
           <div style="font-size:5rem;">&#x1FA76;</div>
         </div>
         <h3 style="color:#935D3C;">Moth</h3>
-        <p>Moths have <strong>feathery antennae</strong> that look like tiny ferns or combs. They use them to detect scents in the air!</p>
+        <p data-prek="A moth's look like <strong>fluffy feathers</strong>. They help the moth smell!" data-grade13="Many moths have <strong>feathery antennae</strong> that look like tiny ferns. Moths use them to smell things in the air!" data-grade78="Moth antennae are often <strong>feathery</strong>, though some are threadlike. The branches add surface area, which helps males detect faint chemical signals called <strong>pheromones</strong> from distant females.">Moths have <strong>feathery antennae</strong> that look like tiny ferns or combs. They use them to detect scents in the air!</p>
       </div>
     </div>
     <button class="btn btn-teal" onclick="returnToDiffHub(41)" style="margin-top:1.5rem;">Back to Differences</button>
@@ -889,14 +916,14 @@
           <img src="images/slide42_butterfly_slim_abdomen.jpg" alt="Butterfly slim body" style="max-width:100%; height:auto; border-radius:12px;">
         </div>
         <h3 style="color:#F8971D;">Butterfly</h3>
-        <p>Butterflies have a <strong>long, slim abdomen</strong>. Their bodies are smooth and streamlined for daytime flying.</p>
+        <p data-prek="A butterfly's body is <strong>long and thin</strong>." data-grade13="The back part of an insect's body is called the abdomen. A butterfly's is <strong>long and thin</strong>." data-grade78="Butterflies typically have a <strong>long, slim abdomen</strong>. Most are active by day and can warm their flight muscles by basking in the sun.">Butterflies have a <strong>long, slim abdomen</strong>. Their bodies are smooth and streamlined for daytime flying.</p>
       </div>
       <div class="compare-detail-side">
         <div class="compare-detail-img" style="background:#C0B88D;">
           <div style="font-size:5rem;">&#x1FA76;</div>
         </div>
         <h3 style="color:#935D3C;">Moth</h3>
-        <p>Moths have a <strong>thick, furry abdomen</strong>. Their plump, fuzzy bodies help them stay warm during cool nights.</p>
+        <p data-prek="A moth's body is <strong>big and fuzzy</strong>. The fuzz keeps it warm at night, like a coat!" data-grade13="A moth's abdomen is <strong>thick and fuzzy</strong>. The fuzz helps keep it warm on cool nights." data-grade78="Moths often have a <strong>thick, furry abdomen</strong>. The “fur” is made of hairlike scales that hold in heat, and many moths shiver their flight muscles to warm up before flying at night.">Moths have a <strong>thick, furry abdomen</strong>. Their plump, fuzzy bodies help them stay warm during cool nights.</p>
       </div>
     </div>
     <button class="btn btn-teal" onclick="returnToDiffHub(42)" style="margin-top:1.5rem;">Back to Differences</button>
@@ -913,14 +940,14 @@
           <img src="images/slide55_blue_morpho_butterfly.png" alt="Butterfly bright wings" style="max-width:100%; height:auto; border-radius:12px;">
         </div>
         <h3 style="color:#F8971D;">Butterfly</h3>
-        <p>Butterflies usually have <strong>bright, colorful wings</strong>. When resting, they hold their wings <strong>upright</strong> over their bodies.</p>
+        <p data-prek="Most butterflies have <strong>bright</strong> wings. When they rest, their wings point <strong>up</strong>." data-grade13="Most butterflies have <strong>bright, colorful wings</strong>. When they rest, they often hold their wings <strong>straight up</strong>." data-grade78="Butterfly wings are often <strong>brightly colored</strong>, which can attract mates or warn predators. At rest, most hold their wings <strong>upright</strong> over their backs.">Butterflies usually have <strong>bright, colorful wings</strong>. When resting, they hold their wings <strong>upright</strong> over their bodies.</p>
       </div>
       <div class="compare-detail-side">
         <div class="compare-detail-img" style="background:#C0B88D;">
           <div style="font-size:5rem;">&#x1FA76;</div>
         </div>
         <h3 style="color:#935D3C;">Moth</h3>
-        <p>Moths usually have <strong>dull, neutral-colored wings</strong>. When resting, they fold their wings <strong>flat</strong> against their bodies like a tent.</p>
+        <p data-prek="Most moths have <strong>brown or gray</strong> wings. When they rest, their wings lie <strong>flat</strong>." data-grade13="Most moths have <strong>brown or gray wings</strong>. When they rest, they fold their wings <strong>flat</strong>, like a tent." data-grade78="Moth wings are often <strong>muted</strong>, which hides them while they rest by day. Most hold their wings <strong>flat</strong> or tented over the body. There are exceptions: some moths are colorful and fly by day.">Moths usually have <strong>dull, neutral-colored wings</strong>. When resting, they fold their wings <strong>flat</strong> against their bodies like a tent.</p>
       </div>
     </div>
     <button class="btn btn-teal" onclick="returnToDiffHub(43)" style="margin-top:1.5rem;">Back to Differences</button>
@@ -941,7 +968,7 @@
   <div class="card" style="padding: 1.5rem 2rem;">
     <h2 style="color:#572700;">Metamorphosis</h2>
     <img src="images/slide46_monarch_chrysalis.png" alt="Monarch chrysalis" style="max-width:200px; max-height:16vh; width:auto; height:auto; border-radius:12px; margin:0.5rem auto; display:block;">
-    <p style="margin:0.5rem 0; font-size:1.1rem;">All butterflies go through <strong>4 stages of metamorphosis</strong>:</p>
+    <p style="margin:0.5rem 0; font-size:1.1rem;" data-prek="A butterfly changes as it grows! It has <strong>4 steps</strong>:" data-grade13="A butterfly changes a lot as it grows up! This change is called <strong>metamorphosis</strong>. It has <strong>4 stages</strong>:" data-grade78="Butterflies undergo <strong>complete metamorphosis</strong>, with 4 distinct stages. Inside the chrysalis, much of the caterpillar's body is broken down and rebuilt as an adult:">All butterflies go through <strong>4 stages of metamorphosis</strong>:</p>
     <div class="lifecycle-stages">
       <div class="lifecycle-stage" style="background:#DBD095;">
         <img class="lifecycle-img" src="images/slide12_butterfly_eggs_on_leaf.jpg" alt="Butterfly eggs on a leaf">
@@ -963,8 +990,8 @@
         <strong>Adult</strong>
       </div>
     </div>
-    <p style="margin-top:1rem; font-weight:600; color:#DA6126;">Can you match the caterpillar, chrysalis, and butterfly to the correct species?</p>
-    <p style="margin-top:0.25rem; color:#935D3C;">Click the <strong style="color:#F8971D;">orange arrow</strong> to start the matching game!</p>
+    <p style="margin-top:1rem; font-weight:600; color:#DA6126;" data-prek="Let's play a matching game!" data-grade13="Can you tell which caterpillar, chrysalis, and butterfly go together?" data-grade78="Can you determine whether three life stages belong to the same species?">Can you match the caterpillar, chrysalis, and butterfly to the correct species?</p>
+    <p style="margin-top:0.25rem; color:#935D3C;" data-prek="Tap the <strong style='color:#F8971D;'>orange arrow</strong> to start." data-grade13="Click the <strong style='color:#F8971D;'>orange arrow</strong> to play the matching game!" data-grade78="Click the <strong style='color:#F8971D;'>orange arrow</strong> to begin the challenge.">Click the <strong style="color:#F8971D;">orange arrow</strong> to start the matching game!</p>
   </div>
   <button class="arrow-btn" onclick="goToSlide(46)" title="Start matching game">
     <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
@@ -975,7 +1002,7 @@
 <div id="slide-46" class="screen" style="background: #A1D2DD;">
   <div class="card card-wide">
     <h2 style="color:#572700;">Match the Life Stages</h2>
-    <p style="color:#935D3C; margin-bottom:1rem;">Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
+    <p style="color:#935D3C; margin-bottom:1rem;" data-prek="Do all 3 belong to the same kind of butterfly? Tap YES or NO." data-grade13="Look at all three pictures. Are they the same kind of butterfly?" data-grade78="Examine the evidence. Are these three life stages of the same species?">Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
     <div class="match-circles">
       <div class="match-circle">
         <img src="images/slide55_blue_morpho_caterpillar.png" alt="Caterpillar" style="max-width:100%; height:auto; border-radius:50%;">
@@ -1002,7 +1029,7 @@
   <div class="card">
     <div class="result-icon result-wrong">&#x274C;</div>
     <h2 style="color:#9C2F31;">Not Quite!</h2>
-    <p style="margin:1rem 0;">Look more carefully at the caterpillar, chrysalis, and butterfly. Do they all belong to the same species?</p>
+    <p style="margin:1rem 0;" data-prek="Good try! Look again. Is one of them different?" data-grade13="Look again at all three pictures. Does one of them not belong?" data-grade78="Re-examine each life stage. Is there one that belongs to a different species?">Look more carefully at the caterpillar, chrysalis, and butterfly. Do they all belong to the same species?</p>
     <button class="btn btn-orange" onclick="goToSlide(46)">Try Again!</button>
   </div>
 </div>
@@ -1012,7 +1039,7 @@
   <div class="card">
     <div class="result-icon result-correct">&#x2705;</div>
     <h2 style="color:#77833C;">Correct!</h2>
-    <p style="margin:1rem 0; font-size:1.1rem;">The chrysalis and butterfly are both <strong>Monarchs</strong>, but the caterpillar is actually a <strong>Blue Morpho</strong>! Great eye for noticing they don't all match.</p>
+    <p style="margin:1rem 0; font-size:1.1rem;" data-prek="Two of them are <strong>Monarchs</strong>. But the caterpillar is a different kind. It is a <strong>Blue Morpho</strong>!" data-grade13="The chrysalis and butterfly are both <strong>Monarchs</strong>. But the caterpillar is a <strong>Blue Morpho</strong>! Great job spotting the one that didn't match." data-grade78="The chrysalis and adult are both <strong>Monarchs</strong>, but the caterpillar is a <strong>Blue Morpho</strong>. A Monarch caterpillar has smooth yellow, black, and white bands instead of tufts of hair.">The chrysalis and butterfly are both <strong>Monarchs</strong>, but the caterpillar is actually a <strong>Blue Morpho</strong>! Great eye for noticing they don't all match.</p>
     <div class="match-circles" style="margin:1rem 0;">
       <div class="match-circle">
         <img src="images/slide55_blue_morpho_caterpillar.png" alt="Blue Morpho caterpillar" style="max-width:100%; height:auto; border-radius:50%;">
@@ -1035,7 +1062,7 @@
 <div id="slide-49" class="screen" style="background: #A1D2DD;">
   <div class="card card-wide">
     <h2 style="color:#572700;">Match the Life Stages</h2>
-    <p style="color:#935D3C; margin-bottom:1rem;">Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
+    <p style="color:#935D3C; margin-bottom:1rem;" data-prek="Do all 3 belong to the same kind of butterfly? Tap YES or NO." data-grade13="Look at all three pictures. Are they the same kind of butterfly?" data-grade78="Examine the evidence. Are these three life stages of the same species?">Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
     <div class="match-circles">
       <div class="match-circle">
         <img class="match-cutout" src="images/slide49_yellow_caterpillar_red_head.png" alt="Yellow caterpillar with a red head">
@@ -1062,7 +1089,7 @@
   <div class="card">
     <div class="result-icon result-wrong">&#x274C;</div>
     <h2 style="color:#9C2F31;">Not Quite!</h2>
-    <p style="margin:1rem 0;">Take another look. Do the caterpillar, chrysalis, and butterfly all belong to the same species?</p>
+    <p style="margin:1rem 0;" data-prek="Good try! Look again. Is one of them different?" data-grade13="Take another look. Does one of the pictures not belong?" data-grade78="Compare the three stages again. Which one is inconsistent with the others?">Take another look. Do the caterpillar, chrysalis, and butterfly all belong to the same species?</p>
     <button class="btn btn-orange" onclick="goToSlide(49)">Try Again!</button>
   </div>
 </div>
@@ -1072,7 +1099,7 @@
   <div class="card">
     <div class="result-icon result-correct">&#x2705;</div>
     <h2 style="color:#77833C;">Correct!</h2>
-    <p style="margin:1rem 0; font-size:1.1rem;">The chrysalis and butterfly are both <strong>Tigerwings</strong>, but the caterpillar is not. Nice detective work!</p>
+    <p style="margin:1rem 0; font-size:1.1rem;" data-prek="Two of them are <strong>Tigerwings</strong>. But the caterpillar is a different kind. Good looking!" data-grade13="The chrysalis and butterfly are both <strong>Tigerwings</strong>, but the caterpillar is a different kind. Nice detective work!" data-grade78="The chrysalis and adult are both <strong>Tigerwings</strong>, but the caterpillar belongs to a different species. Careful comparison like this is how scientists identify insects.">The chrysalis and butterfly are both <strong>Tigerwings</strong>, but the caterpillar is not. Nice detective work!</p>
     <button class="btn btn-green" onclick="goToSlide(52)">Next Challenge</button>
   </div>
 </div>
@@ -1081,7 +1108,7 @@
 <div id="slide-52" class="screen" style="background: #A1D2DD;">
   <div class="card card-wide">
     <h2 style="color:#572700;">Match the Life Stages</h2>
-    <p style="color:#935D3C; margin-bottom:1rem;">Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
+    <p style="color:#935D3C; margin-bottom:1rem;" data-prek="Do all 3 belong to the same kind of butterfly? Tap YES or NO." data-grade13="Look at all three pictures. Are they the same kind of butterfly?" data-grade78="Examine the evidence. Are these three life stages of the same species?">Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
     <div class="match-circles">
       <div class="match-circle">
         <img class="match-cutout" src="images/slide52_spicebush_swallowtail_caterpillar.png" alt="Orange caterpillar with eyespots">
@@ -1108,7 +1135,7 @@
   <div class="card">
     <div class="result-icon result-wrong">&#x274C;</div>
     <h2 style="color:#9C2F31;">Not Quite!</h2>
-    <p style="margin:1rem 0;">Hmm, look again carefully. Do all three really belong to the same species?</p>
+    <p style="margin:1rem 0;" data-prek="Good try! Look again. Is one of them different?" data-grade13="Hmm, look again. Does one of the pictures not belong?" data-grade78="Look closely at the middle image. Is it really a chrysalis?">Hmm, look again carefully. Do all three really belong to the same species?</p>
     <button class="btn btn-orange" onclick="goToSlide(52)">Try Again!</button>
   </div>
 </div>
@@ -1118,10 +1145,10 @@
   <div class="card">
     <div class="result-icon result-correct">&#x2705;</div>
     <h2 style="color:#77833C;">Correct!</h2>
-    <p style="margin:1rem 0; font-size:1.1rem;">The caterpillar and butterfly are both <strong>Spicebush Swallowtails</strong>, but the chrysalis is not. In fact, it's not a chrysalis at all — it's a <strong>cocoon</strong>!</p>
+    <p style="margin:1rem 0; font-size:1.1rem;" data-prek="The brown one does not belong. A moth made it! It is called a <strong>cocoon</strong>." data-grade13="The caterpillar and butterfly are both <strong>Spicebush Swallowtails</strong>. But the middle one is not a chrysalis. It is a <strong>cocoon</strong> made by a moth!" data-grade78="The caterpillar and adult are both <strong>Spicebush Swallowtails</strong>, but the middle image isn't a chrysalis. It's a <strong>cocoon</strong>, which was made by a moth.">The caterpillar and butterfly are both <strong>Spicebush Swallowtails</strong>, but the chrysalis is not. In fact, it's not a chrysalis at all — it's a <strong>cocoon</strong>!</p>
     <div style="background:#DBD095; border-radius:16px; padding:1.2rem; margin:1rem 0;">
       <h3 style="color:#572700;">Did You Know?</h3>
-      <p>Moths make <strong>cocoons</strong> from silk. Butterflies form a hard <strong>chrysalis</strong>. That's another way to tell them apart!</p>
+      <p data-prek="Many moths make a soft <strong>cocoon</strong>. Butterflies make a hard <strong>chrysalis</strong>." data-grade13="Many moths spin a soft <strong>cocoon</strong> out of silk. Butterflies form a hard <strong>chrysalis</strong>. That's another way to tell them apart!" data-grade78="A <strong>cocoon</strong> is a silk case that many moth caterpillars spin around themselves before becoming a pupa. A <strong>chrysalis</strong> is the butterfly pupa itself, protected by a hardened outer layer.">Moths make <strong>cocoons</strong> from silk. Butterflies form a hard <strong>chrysalis</strong>. That's another way to tell them apart!</p>
     </div>
     <button class="btn btn-green" onclick="goToSlide(55)">Next Challenge</button>
   </div>
@@ -1131,7 +1158,7 @@
 <div id="slide-55" class="screen" style="background: #A1D2DD;">
   <div class="card card-wide">
     <h2 style="color:#572700;">Match the Life Stages</h2>
-    <p style="color:#935D3C; margin-bottom:1rem;">Last one! Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
+    <p style="color:#935D3C; margin-bottom:1rem;" data-prek="Last one! Do all 3 belong to the same kind of butterfly? Tap YES or NO." data-grade13="Last one! Are all three pictures the same kind of butterfly?" data-grade78="Final challenge: are these three life stages of the same species?">Last one! Are the caterpillar, chrysalis, and butterfly all from the same species?</p>
     <div class="match-circles">
       <div class="match-circle">
         <img src="images/slide55_blue_morpho_caterpillar.png" alt="Blue Morpho caterpillar" style="max-width:100%; height:auto; border-radius:50%;">
@@ -1158,7 +1185,7 @@
   <div class="card">
     <div class="result-icon result-wrong">&#x274C;</div>
     <h2 style="color:#9C2F31;">Not Quite!</h2>
-    <p style="margin:1rem 0;">Look at the colors and patterns one more time. Do they match?</p>
+    <p style="margin:1rem 0;" data-prek="Good try! Look again. These 3 do go together!" data-grade13="Look one more time. A caterpillar can look very different from the butterfly it turns into!" data-grade78="An insect's appearance can change completely between life stages, so different colors don't rule out a match. Reconsider your answer.">Look at the colors and patterns one more time. Do they match?</p>
     <button class="btn btn-orange" onclick="goToSlide(55)">Try Again!</button>
   </div>
 </div>
@@ -1168,7 +1195,7 @@
   <div class="card">
     <div class="result-icon result-correct">&#x2705;</div>
     <h2 style="color:#77833C;">Correct!</h2>
-    <p style="margin:1rem 0; font-size:1.1rem;">They are ALL <strong>Blue Morphos</strong>! Great job matching all those butterfly species!</p>
+    <p style="margin:1rem 0; font-size:1.1rem;" data-prek="All 3 are <strong>Blue Morphos</strong>! You did it!" data-grade13="All three are <strong>Blue Morphos</strong>! Great job with the matching game!" data-grade78="All three are <strong>Blue Morphos</strong>. The caterpillar, chrysalis, and adult look nothing alike, yet they share the same DNA. Different genes are active at each stage.">They are ALL <strong>Blue Morphos</strong>! Great job matching all those butterfly species!</p>
     <div class="match-circles" style="margin:1rem 0;">
       <div class="match-circle">
         <img src="images/slide55_blue_morpho_caterpillar.png" alt="Blue Morpho caterpillar" style="max-width:100%; height:auto; border-radius:50%;">
@@ -1191,8 +1218,8 @@
 <div id="slide-58" class="screen" style="background: url('images/meadow_background.jpg') center/cover no-repeat; cursor:pointer;" onclick="goToSlide(59)">
   <div class="card">
     <h2>What a Journey!</h2>
-    <p style="margin: 1rem 0;">You've explored camouflage masters, compared butterflies and moths, learned about metamorphosis, and discovered the amazing adaptations these creatures use to survive.</p>
-    <p style="font-weight:600; color:#572700;">The natural world is full of wonders — keep your eyes open, and you might spot some of these butterflies in your own backyard!</p>
+    <p style="margin: 1rem 0;" data-prek="You played. You looked. You learned so much about butterflies!" data-grade13="You found a hidden butterfly, compared butterflies and moths, and learned how a caterpillar becomes a butterfly. Great work!" data-grade78="You've investigated how butterflies depend on host plants, how camouflage helps them survive, how they differ from moths, and how they transform during metamorphosis.">You've explored camouflage masters, compared butterflies and moths, learned about metamorphosis, and discovered the amazing adaptations these creatures use to survive.</p>
+    <p style="font-weight:600; color:#572700;" data-prek="Look for butterflies when you go outside. You might see one!" data-grade13="Keep looking when you go outside. You might see a butterfly near your home!" data-grade78="Many butterfly populations are shrinking as habitat disappears. Planting native host plants and recording the butterflies you see are two ways you can help.">The natural world is full of wonders — keep your eyes open, and you might spot some of these butterflies in your own backyard!</p>
   </div>
   <div class="click-hint">Click anywhere to continue</div>
 </div>
@@ -1205,8 +1232,8 @@
       <h1 style="font-size:clamp(1.5rem,4vw,2.5rem); margin: 0;">Congratulations, Junior Lepidopterist!</h1>
     </div>
     <img src="images/slide46_monarch_chrysalis.png" alt="Monarch chrysalis" style="max-width: 200px; height: auto; border-radius: 12px; margin: 1rem auto; display:block;">
-    <p style="margin: 1.5rem 0; font-size: 1.1rem;">Your metamorphosis is now complete! You have transformed into a <strong>Junior Lepidopterist</strong>. You now know about host plants, camouflage, butterfly vs moth differences, metamorphosis, and so much more.</p>
-    <p style="color:#935D3C;">Thank you for visiting the Franklin Park Conservatory &amp; Botanical Gardens virtual meadow.</p>
+    <p style="margin: 1.5rem 0; font-size: 1.1rem;" data-prek="You did it! You are a <strong>Junior Lepidopterist</strong>. That is a big name for someone who learns about butterflies!" data-grade13="You did it! You are now a <strong>Junior Lepidopterist</strong>. That means you study butterflies and moths, just like Larry!" data-grade78="Your metamorphosis is complete: you're now a <strong>Junior Lepidopterist</strong>. You can explain host plant specialization, camouflage as an adaptation, the traits that separate butterflies from moths, and the stages of complete metamorphosis.">Your metamorphosis is now complete! You have transformed into a <strong>Junior Lepidopterist</strong>. You now know about host plants, camouflage, butterfly vs moth differences, metamorphosis, and so much more.</p>
+    <p style="color:#935D3C;" data-prek="Thank you for playing in our meadow!" data-grade13="Thank you for visiting the Franklin Park Conservatory meadow!" data-grade78="Thank you for visiting the Franklin Park Conservatory &amp; Botanical Gardens virtual meadow.">Thank you for visiting the Franklin Park Conservatory &amp; Botanical Gardens virtual meadow.</p>
     <div class="flowers-row" style="margin:1.5rem 0;" aria-hidden="true">
       <span>&#x1F338;</span><span>&#x1F98B;</span><span>&#x1F33C;</span><span>&#x1F98B;</span><span>&#x1F33A;</span><span>&#x1F98B;</span><span>&#x1F33B;</span>
     </div>
@@ -1225,6 +1252,7 @@
   </div>
 </div>
 
+<script src="translations.js"></script>
 <script src="app.js"></script>
 
 </body>
